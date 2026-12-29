@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOODE — Private Bus Live Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="splash-active">
+
+    <!-- ===== KOODE SPLASH SCREEN (2.4s) ===== -->
+    <div id="koodeSplash" class="splash" aria-label="KOODE">
+        <div class="splash-word">
+            <div class="bus-letter k-letter">
+                <span class="headlight" aria-hidden="true"></span>
+                <span class="glyph">K</span>
+            </div>
+            <div class="bus-letter o-letter">
+                <span class="glyph">O</span>
+            </div>
+            <div class="bus-letter o-letter pin-wrap">
+                <span class="pin" aria-hidden="true"></span>
+                <span class="glyph">O</span>
+            </div>
+            <div class="bus-letter">
+                <span class="glyph">D</span>
+            </div>
+            <div class="bus-letter">
+                <span class="glyph">E</span>
+            </div>
+        </div>
+        <div class="splash-route" aria-hidden="true"></div>
+        <p class="splash-tagline">Track your ride</p>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-badge" aria-hidden="true">
+                <b>K</b>
+                <i></i>
+                <i></i>
+                <b>D</b>
+                <b>E</b>
+            </span>
+            <span class="logo-copy">
+                <strong>KOODE</strong>
+                <em>Bus Tracker</em>
+            </span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#search">Find Buses</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">Login</a>
+    </header>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR JOURNEY, MADE EASIER</span>
+                <h1>Find your bus.<br>
+                    <span>Know your journey.</span>
+                </h1>
+                <p>
+                    Search private buses by name or between two locations, explore
+                    stop-wise timings, and check today's bus status.
+                </p>
+                <a href="#search" class="primary-btn">Explore Buses →</a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-circle"></div>
+                <div class="bus-illustration">🚌</div>
+                <div class="floating-stop stop-one">📍 </div>
+                <div class="floating-stop stop-two">📍 </div>
+                <div class="road"></div>
+            </div>
+        </section>
+
+        <!-- ===== SEARCH SECTION ===== -->
+        <section class="search-section" id="search">
+            <div class="section-heading">
+                <span class="eyebrow">BUS SEARCH</span>
+                <h2>Where would you like to go?</h2>
+                <p>Find your bus by name or search between two locations.</p>
+            </div>
+
+            <div class="search-card">
+                <div class="search-tabs">
+                    <button class="tab active" id="nameTab"
+                        onclick="showSearch('name')">
+                        Search by Bus Name
+                    </button>
+                    <button class="tab" id="routeTab"
+                        onclick="showSearch('route')">
+                        Search by Route
+                    </button>
+                </div>
+
+                <!-- Search by Bus Name -->
+                <form id="nameSearch" class="search-form">
+                    <div class="field">
+                        <label>BUS NAME</label>
+                        <input type="text" id="busName"
+                            placeholder="Enter bus name">
+                    </div>
+                    <button type="submit" class="search-btn">Search Buses →</button>
+                </form>
+
+                <!-- Search by Route -->
+                <form id="routeSearch" class="search-form hidden">
+                    <div class="route-stack">
+                        <div class="route-row">
+                            <span class="r-dot"></span>
+                            <label for="fromLocation">From:</label>
+                            <input type="text" id="fromLocation"
+                                placeholder="Starting location">
+                        </div>
+                        <button type="button" class="swap-btn"
+                            onclick="swapLocations()" aria-label="Swap locations">
+                            ⇄
+                        </button>
+                        <div class="route-row">
+                            <span class="r-dot end"></span>
+                            <label for="toLocation">To:</label>
+                            <input type="text" id="toLocation"
+                                placeholder="Destination">
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn">Find Buses →</button>
+                </form>
+
+                <div class="route-caption" id="routeCaption" style="display:none;">
+                    <span class="pulse-dot"></span> Private Bus Live Tracking
+                </div>
+            </div>
+
+            <div id="searchResults" class="results-section"></div>
+        </section>
+
+        <!-- ===== FEATURES ===== -->
+        <section class="features" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">WHY KOODE?</span>
+                <h2>Travel with better information</h2>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span>🔎</span>
+                    <h3>Easy Bus Search</h3>
+                    <p>Find buses using their names or your travel locations.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span>📍</span>
+                    <h3>Complete Routes</h3>
+                    <p>Explore all stops along your selected bus route.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span>⏰</span>
+                    <h3>Stop-wise Timings</h3>
+                    <p>Check scheduled arrival times at every stop.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span>🟢</span>
+                    <h3>Daily Availability</h3>
+                    <p>Check whether your bus is running today.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="logo">
+            <span class="logo-badge" aria-hidden="true">
+                <b>K</b>
+                <i></i>
+                <i></i>
+                <b>D</b>
+                <b>E</b>
+            </span>
+            <span class="logo-copy">
+                <strong>KOODE</strong>
+            </span>
+        </a>
+        <p>Making private bus travel easier.</p>
+        <p class="copyright">© 2026 KOODE Private Bus Tracker</p>
+    </footer>
+
+    <!-- Splash reveal UI script -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('koodeSplash');
+            setTimeout(() => {
+                splash.classList.add('hide');
+                document.body.classList.remove('splash-active');
+                setTimeout(() => splash.remove(), 700);
+            }, 2400);
+        });
+
+        if (typeof window.swapLocations !== 'function') {
+            window.swapLocations = function () {
+                const a = document.getElementById('fromLocation');
+                const b = document.getElementById('toLocation');
+                if (!a || !b) return;
+                const t = a.value;
+                a.value = b.value;
+                b.value = t;
+            };
+        }
+    </script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

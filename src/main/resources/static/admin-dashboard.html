@@ -1,0 +1,3797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | KOODE Bus Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #0a0a0a;
+    --charcoal: #1c1c1c;
+    --orange: #ff6b00;
+    --orange-dark: #e05a00;
+    --orange-pale: #fff1e6;
+    --white: #ffffff;
+    --text: #2b2b2b;
+    --muted: #777777;
+    --border: #e8e8e8;
+    --bg-soft: #fafafa;
+    --green: #16804a;
+    --green-pale: #e5f7ed;
+    --red: #b42318;
+    --red-pale: #fde8e8;
+    --amber: #856404;
+    --amber-pale: #fff3cd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-soft);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============ SIDEBAR ============ */
+.sidebar {
+    width: 260px;
+    background: var(--black);
+    color: var(--white);
+    padding: 25px 16px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 3px solid var(--orange);
+}
+
+.brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 8px;
+    border: 2px solid var(--white);
+    border-radius: 10px 10px 7px 7px;
+    position: relative;
+    background: transparent;
+}
+
+.brand-badge::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 4px;
+    background: var(--orange);
+    border: 2px solid var(--white);
+    border-radius: 3px 3px 1px 1px;
+}
+
+.brand-badge b {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+}
+
+.brand-badge i {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.brand span {
+    display: block;
+    width: 100%;
+    font-size: 10px;
+    color: var(--orange);
+    margin-top: 2px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.nav-item {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #cccccc;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: rgba(255, 107, 0, 0.14);
+    color: var(--white);
+}
+
+.nav-item.active {
+    background: var(--orange);
+    color: var(--white);
+    box-shadow: 0 8px 18px -6px rgba(255, 107, 0, 0.5);
+}
+
+.logout {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 18px;
+}
+
+.logout button {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logout button:hover {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+}
+
+/* ============ MAIN ============ */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 36px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+}
+
+.topbar h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    color: var(--black);
+    letter-spacing: -0.6px;
+}
+
+.admin-label {
+    background: var(--black);
+    color: var(--orange);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.welcome {
+    margin-bottom: 26px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ============ STATS ============ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(255, 107, 0, 0.12);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -1px;
+}
+
+/* ============ CONTENT CARDS ============ */
+.content-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    margin-bottom: 22px;
+}
+
+.content-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--black);
+    font-size: 20px;
+    letter-spacing: -0.4px;
+    margin-bottom: 12px;
+}
+
+.content-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.page-section {
+    display: none;
+    animation: fadeUp 0.3s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    color: var(--black);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    letter-spacing: -0.4px;
+}
+
+/* ============ FORMS ============ */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 11px;
+    color: #666666;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--black);
+    background: var(--bg-soft);
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
+    background: var(--white);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    box-shadow: 0 8px 18px -6px rgba(255, 107, 0, 0.5);
+}
+
+.btn-primary:hover {
+    background: var(--black);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #f1f1f1;
+    color: #444444;
+}
+
+.btn-secondary:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-edit {
+    background: var(--orange-pale);
+    color: var(--orange-dark);
+}
+
+.btn-edit:hover {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.btn-delete {
+    background: var(--red-pale);
+    color: var(--red);
+}
+
+.btn-delete:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+.btn-success {
+    background: var(--green-pale);
+    color: var(--green);
+}
+
+.btn-success:hover {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============ TABLES ============ */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+td {
+    color: var(--text);
+    background: var(--white);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover td {
+    background: var(--orange-pale);
+}
+
+/* Status badges */
+.status-active {
+    background: var(--green-pale);
+    color: var(--green);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.status-inactive {
+    background: var(--red-pale);
+    color: var(--red);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.status-pending {
+    background: var(--amber-pale);
+    color: var(--amber);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+/* Messages */
+.message {
+    margin-top: 15px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.message.success {
+    display: block;
+    background: var(--green-pale);
+    color: var(--green);
+}
+
+.message.error {
+    display: block;
+    background: var(--red-pale);
+    color: var(--red);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13.5px;
+}
+
+.info-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 3px solid var(--orange);
+    }
+
+    .brand {
+        margin-bottom: 16px;
+    }
+
+    .logout {
+        margin-top: 16px;
+    }
+
+    .main {
+        padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">
+                <b>K</b>
+                <i></i>
+                <i></i>
+                <b>D</b>
+                <b>E</b>
+            </span>
+            KOODE
+            <span>Admin Panel</span>
+        </div>
+
+        <button class="nav-item active"
+            onclick="showSection('dashboard', this)">
+            ▦ Dashboard
+        </button>
+
+        <button class="nav-item"
+            onclick="showSection('manageBuses', this)">
+            🚌 Manage Buses
+        </button>
+
+        <button class="nav-item"
+            onclick="showSection('manageAccounts', this)">
+            🔐 Bus Accounts
+        </button>
+
+        <button class="nav-item"
+            onclick="showSection('manageRoutes', this)">
+            🛣 Manage Routes
+        </button>
+
+        <button class="nav-item"
+            onclick="showSection('manageStops', this)">
+            📍 Manage Stops
+        </button>
+
+        <button class="nav-item"
+            onclick="showSection('manageRouteStops', this)">
+            🔗 Route Stops
+        </button>
+
+        <button class="nav-item"
+            onclick="showSection('manageSchedules', this)">
+            🕒 Manage Schedules
+        </button>
+
+        <div class="nav-item"
+             onclick="showSection('dailyAvailability', this)">
+            <span> 📅 Daily Availability</span>
+        </div>
+
+        <div class="logout">
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page-section active">
+
+            <div class="topbar">
+                <h1>Admin Dashboard</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <p class="welcome">
+                Welcome to KOODE administration. Manage buses, routes, stops
+                and schedules from here.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total Buses</p>
+                    <h2 id="busCount">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Routes</p>
+                    <h2 id="routeCount">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Stops</p>
+                    <h2 id="stopCount">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Schedules</p>
+                    <h2 id="scheduleCount">--</h2>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h2>Welcome, Administrator!</h2>
+
+                <p>
+                    Use the sidebar to manage the KOODE system.
+                    You can add buses, create routes, assign stops,
+                    configure schedules and monitor daily bus availability.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGE BUSES -->
+
+        <section id="manageBuses" class="page-section">
+
+            <div class="topbar">
+                <h1>Manage Buses</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2 id="formTitle">Add New Bus</h2>
+                </div>
+
+                <form id="busForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="busName">Bus Name</label>
+                            <input type="text" id="busName"
+                                placeholder="Enter bus name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registrationNumber">
+                                Registration Number
+                            </label>
+
+                            <input type="text" id="registrationNumber"
+                                placeholder="Example: KL-47-A-1234" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="busType">Bus Type</label>
+                            <input type="text" id="busType"
+                                placeholder="Example: Ordinary" required>
+                        </div>
+
+                        <div class="form-group" id="activeGroup"
+                            style="display:none;">
+
+                            <label for="busActive">Bus Status</label>
+
+                            <select id="busActive">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary"
+                            id="submitBtn">
+                            Add Bus
+                        </button>
+
+                        <button type="button"
+                            class="btn btn-secondary"
+                            id="cancelBtn"
+                            onclick="resetBusForm()"
+                            style="display:none;">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="formMessage" class="message"></div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>All Buses</h2>
+
+                    <button class="btn btn-primary"
+                        onclick="loadBuses()">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Bus Name</th>
+                                <th>Registration Number</th>
+                                <th>Bus Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="busTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading buses...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGE BUS ACCOUNTS -->
+
+        <section id="manageAccounts" class="page-section">
+
+            <div class="topbar">
+                <h1>Manage Bus Accounts</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Create Bus Account</h2>
+                </div>
+
+                <form id="accountForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="accountBus">
+                                Select Bus
+                            </label>
+
+                            <select id="accountBus" required>
+                                <option value="">Loading buses...</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="accountUsername">
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                id="accountUsername"
+                                placeholder="Enter username"
+                                required
+                                autocomplete="off">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="accountPassword">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="accountPassword"
+                                placeholder="Enter password"
+                                required
+                                minlength="8"
+                                autocomplete="new-password">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                            class="btn btn-primary"
+                            id="accountSubmitBtn">
+                            Create Account
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p class="info-text">
+                    Each bus can have only one account.
+                    Passwords are encrypted by the backend before storage.
+                </p>
+
+                <div id="accountMessage" class="message"></div>
+
+            </div>
+
+
+            <!-- ACCOUNT TABLE -->
+
+            <div class="content-card">
+
+                <div class="section-heading">
+
+                    <h2>Existing Bus Accounts</h2>
+
+                    <button class="btn btn-primary"
+                        onclick="loadAccounts()">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Account ID</th>
+                                <th>Username</th>
+                                <th>Bus Name</th>
+                                <th>Bus ID</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="accountTableBody">
+
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading accounts...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MANAGE ROUTES -->
+
+        <section id="manageRoutes" class="page-section">
+
+            <div class="topbar">
+                <h1>Manage Routes</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <!-- ADD / EDIT ROUTE -->
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2 id="routeFormTitle">Add New Route</h2>
+                </div>
+
+                <form id="routeForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="routeName">Route Name</label>
+                            <input type="text" id="routeName"
+                                placeholder="Example: Kochi - Kodungallur"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startingPoint">Starting Point</label>
+                            <input type="text" id="startingPoint"
+                                placeholder="Enter starting point"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destination">Destination</label>
+                            <input type="text" id="destination"
+                                placeholder="Enter destination"
+                                required>
+                        </div>
+
+                        <div class="form-group" id="routeActiveGroup"
+                            style="display:none;">
+
+                            <label for="routeActive">Route Status</label>
+
+                            <select id="routeActive">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary"
+                            id="routeSubmitBtn">
+                            Add Route
+                        </button>
+
+                        <button type="button"
+                            class="btn btn-secondary"
+                            id="routeCancelBtn"
+                            onclick="resetRouteForm()"
+                            style="display:none;">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="routeMessage" class="message"></div>
+
+            </div>
+
+
+            <!-- ALL ROUTES -->
+
+            <div class="content-card">
+
+                <div class="section-heading">
+
+                    <h2>All Routes</h2>
+
+                    <button class="btn btn-primary"
+                        onclick="loadRoutes()">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Route Name</th>
+                                <th>Starting Point</th>
+                                <th>Destination</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="routeTableBody">
+
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading routes...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MANAGE SCHEDULES -->
+
+        <section id="manageSchedules" class="page-section">
+
+            <div class="topbar">
+                <h1>Manage Schedules</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2 id="scheduleFormTitle">Add New Schedule</h2>
+                </div>
+
+                <form id="scheduleForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="scheduleBus">Select Bus</label>
+                            <select id="scheduleBus" required>
+                                <option value="">Loading buses...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleRoute">Select Route</label>
+                            <select id="scheduleRoute" required>
+                                <option value="">Loading routes...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleDepartureTime">
+                                Departure Time
+                            </label>
+                            <input type="time" id="scheduleDepartureTime" required>
+                        </div>
+
+                        <div class="form-group" id="scheduleActiveGroup"
+                            style="display:none;">
+
+                            <label for="scheduleActive">Schedule Status</label>
+
+                            <select id="scheduleActive">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary"
+                            id="scheduleSubmitBtn">
+                            Add Schedule
+                        </button>
+
+                        <button type="button" class="btn btn-secondary"
+                            id="scheduleCancelBtn"
+                            onclick="resetScheduleForm()"
+                            style="display:none;">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="scheduleMessage" class="message"></div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+
+                    <h2>All Bus Schedules</h2>
+
+                    <button class="btn btn-primary"
+                        onclick="loadSchedules()">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Bus Name</th>
+                                <th>Route</th>
+                                <th>Departure Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="scheduleTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading schedules...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MANAGE STOPS -->
+
+        <section id="manageStops" class="page-section">
+
+            <div class="topbar">
+                <h1>Manage Stops</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2 id="stopFormTitle">Add New Stop</h2>
+                </div>
+
+                <form id="stopForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="stopName">Stop Name</label>
+                            <input type="text" id="stopName"
+                                placeholder="Example: Aluva"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stopDistrict">District</label>
+                            <input type="text" id="stopDistrict"
+                                placeholder="Example: Ernakulam"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary"
+                            id="stopSubmitBtn">
+                            Add Stop
+                        </button>
+
+                        <button type="button" class="btn btn-secondary"
+                            id="stopCancelBtn"
+                            onclick="resetStopForm()"
+                            style="display:none;">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="stopMessage" class="message"></div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>All Bus Stops</h2>
+
+                    <button class="btn btn-primary"
+                        onclick="loadStops()">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Stop Name</th>
+                                <th>District</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stopTableBody">
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    Loading stops...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MANAGE ROUTE STOPS -->
+
+        <section id="manageRouteStops" class="page-section">
+
+            <div class="topbar">
+                <h1>Manage Route Stops</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Add Stop to Route</h2>
+                </div>
+
+                <form id="routeStopForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="rsRoute">Select Route</label>
+                            <select id="rsRoute" required>
+                                <option value="">Select route</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rsStop">Select Stop</label>
+                            <select id="rsStop" required>
+                                <option value="">Select stop</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rsOrder">Stop Order</label>
+                            <input type="number" id="rsOrder"
+                                min="1" placeholder="Example: 1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rsArrivalTime">Arrival Time</label>
+                            <input type="time" id="rsArrivalTime" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary"
+                            id="rsSubmitBtn">
+                            Add Route Stop
+                        </button>
+
+                        <button type="button" class="btn btn-secondary"
+                            onclick="resetRouteStopForm()">
+                            Clear
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="routeStopMessage" class="message"></div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <h2>Stops Assigned to Route</h2>
+                </div>
+
+                <div class="form-group" style="max-width:400px; margin-bottom:20px;">
+
+                    <label for="viewRouteStops">Select Route to View</label>
+
+                    <select id="viewRouteStops">
+                        <option value="">Select route</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Stop Name</th>
+                                <th>District</th>
+                                <th>Arrival Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="routeStopTableBody">
+
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Select a route to view its stops.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DAILY AVAILABILITY SECTION -->
+        <div id="dailyAvailability" class="page-section">
+
+            <div class="topbar">
+                <h1>Daily Bus Availability</h1>
+                <span class="admin-label">ADMIN</span>
+            </div>
+
+            <p class="welcome">
+                Monitor the running status of all buses for today.
+            </p>
+
+            <div class="form-actions" style="margin-bottom:20px;">
+                <button class="btn btn-primary"
+                        onclick="loadDailyAvailability()">
+                    Refresh Status
+                </button>
+            </div>
+
+            <div class="content-card" style="padding:0; overflow:hidden;">
+                <div class="table-wrapper" style="border:none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bus Name</th>
+                                <th>Registration Number</th>
+                                <th>Route</th>
+                                <th>Departure</th>
+                                <th>Today's Status</th>
+                                <th>Cancellation Reason</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dailyAvailabilityTableBody">
+                            <tr>
+                                <td colspan="6">Loading availability...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+
+<script>
+
+// AUTHENTICATION
+
+const token = localStorage.getItem("token");
+const role = localStorage.getItem("role");
+
+if (!token || role !== "ADMIN") {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    localStorage.removeItem("busId");
+    localStorage.removeItem("role");
+
+    window.location.replace("/login.html");
+
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    localStorage.removeItem("busId");
+    localStorage.removeItem("role");
+
+    window.location.href = "/login.html";
+}
+
+
+// API HELPER
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, {
+
+        ...options,
+
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+            ...(options.headers || {})
+        }
+
+    });
+
+    const responseText = await response.text();
+
+    if (!response.ok) {
+
+        throw new Error(
+            responseText || "Request failed. Status: " + response.status
+        );
+
+    }
+
+    if (!responseText) {
+        return null;
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+
+    if (contentType.includes("application/json")) {
+        return JSON.parse(responseText);
+    }
+
+    return responseText;
+}
+
+
+// NAVIGATION
+
+function showSection(sectionId, button) {
+
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    if (sectionId === "manageBuses") {
+        loadBuses();
+    }
+
+    if (sectionId === "manageAccounts") {
+        loadAccountsPage();
+    }
+    
+	if (sectionId === "manageRoutes") {
+	    loadRoutes();
+	}
+	
+	if (sectionId === "manageSchedules") {
+	    loadSchedulesPage();
+	}
+	
+	if (sectionId === "manageStops") {
+	    loadStops();
+	}
+	if (sectionId === "manageRouteStops") {
+	    loadRouteStopsPage();
+	}
+	if (sectionId === "dailyAvailability") {
+	    loadDailyAvailability();
+	}
+	
+}
+
+
+// DASHBOARD STATISTICS
+
+async function loadBusCount() {
+
+    try {
+        const buses = await apiRequest("/api/buses");
+        document.getElementById("busCount").textContent = buses.length;
+    } catch (error) {
+        console.error(error);
+        document.getElementById("busCount").textContent = "Error";
+    }
+
+}
+
+async function loadRouteCount() {
+
+    try {
+        const routes = await apiRequest("/api/routes");
+        document.getElementById("routeCount").textContent = routes.length;
+    } catch (error) {
+        console.error(error);
+        document.getElementById("routeCount").textContent = "Error";
+    }
+
+}
+
+async function loadStopCount() {
+
+    try {
+        const stops = await apiRequest("/api/stops");
+        document.getElementById("stopCount").textContent = stops.length;
+    } catch (error) {
+        console.error(error);
+        document.getElementById("stopCount").textContent = "Error";
+    }
+
+}
+
+async function loadScheduleCount() {
+
+    try {
+        const schedules = await apiRequest("/api/schedules");
+        document.getElementById("scheduleCount").textContent = schedules.length;
+    } catch (error) {
+        console.error(error);
+        document.getElementById("scheduleCount").textContent = "Error";
+    }
+
+}
+
+function loadDashboardStats() {
+    loadBusCount();
+    loadRouteCount();
+    loadStopCount();
+    loadScheduleCount();
+}
+
+loadDashboardStats();
+
+
+// COMMON MESSAGE
+
+function showMessage(elementId, message, type) {
+
+    const element = document.getElementById(elementId);
+
+    element.textContent = message;
+    element.className = "message " + type;
+
+}
+
+
+// ESCAPE HTML
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+
+// ==============================
+// BUS MANAGEMENT
+// ==============================
+
+let editingBusId = null;
+
+
+async function loadBuses() {
+
+    const tbody = document.getElementById("busTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty-message">
+                Loading buses...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const buses = await apiRequest("/api/buses");
+
+        tbody.innerHTML = "";
+
+        if (!buses || buses.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No buses found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        buses.forEach(bus => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(bus.id)}</td>
+                <td>${escapeHTML(bus.busName)}</td>
+                <td>${escapeHTML(bus.registrationNumber)}</td>
+                <td>${escapeHTML(bus.busType || "-")}</td>
+
+                <td>
+                    <span class="${bus.active ? "status-active" : "status-inactive"}">
+                        ${bus.active ? "Active" : "Inactive"}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <button class="btn btn-edit"
+                            onclick="editBus(${Number(bus.id)})">
+                            Edit
+                        </button>
+
+                        <button class="btn btn-delete"
+                            onclick="deleteBus(${Number(bus.id)})">
+                            Delete
+                        </button>
+
+                    </div>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error("Load buses error:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Failed to load buses.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+// ADD / UPDATE BUS
+
+document.getElementById("busForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const bus = {
+
+        busName: document.getElementById("busName").value.trim(),
+
+        registrationNumber:
+            document.getElementById("registrationNumber").value.trim(),
+
+        busType: document.getElementById("busType").value.trim(),
+
+        active: editingBusId !== null
+            ? document.getElementById("busActive").value === "true"
+            : true
+
+    };
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    submitBtn.disabled = true;
+
+    try {
+
+        if (editingBusId === null) {
+
+            await apiRequest("/api/buses", {
+                method: "POST",
+                body: JSON.stringify(bus)
+            });
+
+            showMessage("formMessage", "Bus added successfully!", "success");
+
+        } else {
+
+            await apiRequest("/api/buses/" + editingBusId, {
+                method: "PUT",
+                body: JSON.stringify(bus)
+            });
+
+            showMessage("formMessage", "Bus updated successfully!", "success");
+
+        }
+
+        resetBusForm();
+
+        await loadBuses();
+
+        loadBusCount();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage("formMessage", error.message, "error");
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
+
+// EDIT BUS
+
+async function editBus(id) {
+
+    try {
+
+        const bus = await apiRequest("/api/buses/" + id);
+
+        editingBusId = id;
+
+        document.getElementById("busName").value = bus.busName || "";
+
+        document.getElementById("registrationNumber").value =
+            bus.registrationNumber || "";
+
+        document.getElementById("registrationNumber").readOnly = true;
+
+        document.getElementById("busType").value = bus.busType || "";
+
+        document.getElementById("busActive").value = String(bus.active);
+
+        document.getElementById("activeGroup").style.display = "flex";
+
+        document.getElementById("formTitle").textContent = "Edit Bus";
+
+        document.getElementById("submitBtn").textContent = "Update Bus";
+
+        document.getElementById("cancelBtn").style.display = "inline-block";
+
+        document.getElementById("busForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert("Unable to load bus: " + error.message);
+
+    }
+
+}
+
+
+// RESET BUS FORM
+
+function resetBusForm() {
+
+    editingBusId = null;
+
+    document.getElementById("busForm").reset();
+
+    document.getElementById("registrationNumber").readOnly = false;
+
+    document.getElementById("activeGroup").style.display = "none";
+
+    document.getElementById("formTitle").textContent = "Add New Bus";
+
+    document.getElementById("submitBtn").textContent = "Add Bus";
+
+    document.getElementById("cancelBtn").style.display = "none";
+
+    document.getElementById("formMessage").className = "message";
+
+}
+
+
+// DELETE BUS
+
+async function deleteBus(id) {
+
+    if (!confirm(
+        "Are you sure you want to delete this bus?\n" +
+        "Deletion may fail if it has related accounts or schedules."
+    )) {
+        return;
+    }
+
+    try {
+
+        await apiRequest("/api/buses/" + id, {
+            method: "DELETE"
+        });
+
+        alert("Bus deleted successfully!");
+
+        await loadBuses();
+
+        loadBusCount();
+
+    } catch (error) {
+
+        alert("Unable to delete bus: " + error.message);
+
+    }
+
+}
+
+
+// ==============================
+// BUS ACCOUNT MANAGEMENT
+// ==============================
+
+
+let allBusesForAccounts = [];
+let allAccounts = [];
+
+
+// LOAD ACCOUNT PAGE
+
+async function loadAccountsPage() {
+
+    await loadAccounts();
+    await loadAvailableBuses();
+
+}
+
+
+// LOAD ALL ACCOUNTS
+
+async function loadAccounts() {
+
+    const tbody = document.getElementById("accountTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty-message">
+                Loading accounts...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const accounts = await apiRequest("/api/bus-accounts");
+
+        allAccounts = accounts || [];
+
+        // Load bus details to display bus names.
+
+        allBusesForAccounts = await apiRequest("/api/buses");
+
+        renderAccounts();
+
+        updateAvailableBusOptions();
+
+    } catch (error) {
+
+        console.error("Load accounts error:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Failed to load bus accounts.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+// DISPLAY ACCOUNT TABLE
+
+function renderAccounts() {
+
+    const tbody = document.getElementById("accountTableBody");
+
+    tbody.innerHTML = "";
+
+    if (allAccounts.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    No bus accounts found.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    allAccounts.forEach(account => {
+
+        const bus = allBusesForAccounts.find(
+            item => Number(item.id) === Number(account.busId)
+        );
+
+        const busName = bus ? bus.busName : "Bus not found";
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>${escapeHTML(account.id)}</td>
+
+            <td>${escapeHTML(account.username)}</td>
+
+            <td>${escapeHTML(busName)}</td>
+
+            <td>${escapeHTML(account.busId)}</td>
+
+            <td>
+                <span class="${account.active ? "status-active" : "status-inactive"}">
+                    ${account.active ? "Active" : "Inactive"}
+                </span>
+            </td>
+
+            <td>
+                <div class="actions">
+
+                    <button
+                        class="btn btn-edit"
+                        onclick="changeAccountPassword(${Number(account.id)})">
+                        Reset Password
+                    </button>
+
+                    <button
+                        class="btn ${account.active ? "btn-delete" : "btn-success"}"
+                        onclick="toggleAccountStatus(${Number(account.id)}, ${!account.active})">
+
+                        ${account.active ? "Deactivate" : "Activate"}
+
+                    </button>
+
+                </div>
+            </td>
+
+        `;
+
+        tbody.appendChild(row);
+
+    });
+
+}
+
+
+// LOAD AVAILABLE BUSES
+
+async function loadAvailableBuses() {
+
+    const select = document.getElementById("accountBus");
+
+    try {
+
+        allBusesForAccounts = await apiRequest("/api/buses");
+
+        updateAvailableBusOptions();
+
+    } catch (error) {
+
+        console.error(error);
+
+        select.innerHTML = `
+            <option value="">
+                Failed to load buses
+            </option>
+        `;
+
+    }
+
+}
+
+
+// UPDATE BUS DROPDOWN
+
+function updateAvailableBusOptions() {
+
+    const select = document.getElementById("accountBus");
+
+    select.innerHTML = "";
+
+    const assignedBusIds = allAccounts.map(
+        account => Number(account.busId)
+    );
+
+    const availableBuses = allBusesForAccounts.filter(
+        bus => !assignedBusIds.includes(Number(bus.id))
+    );
+
+    if (availableBuses.length === 0) {
+
+        select.innerHTML = `
+            <option value="">
+                No available buses
+            </option>
+        `;
+
+        return;
+    }
+
+    select.innerHTML = `
+        <option value="">Select a bus</option>
+    `;
+
+    availableBuses.forEach(bus => {
+
+        const option = document.createElement("option");
+
+        option.value = bus.id;
+
+        option.textContent =
+            bus.busName + " (" + bus.registrationNumber + ")";
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+// CREATE BUS ACCOUNT
+
+document.getElementById("accountForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const busId = document.getElementById("accountBus").value;
+
+    const username = document.getElementById("accountUsername").value.trim();
+
+    const password = document.getElementById("accountPassword").value;
+
+    if (!busId || !username || !password) {
+
+        showMessage(
+            "accountMessage",
+            "Please fill in all fields.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (password.length < 8) {
+
+        showMessage(
+            "accountMessage",
+            "Password must contain at least 8 characters.",
+            "error"
+        );
+
+        return;
+    }
+
+    const submitBtn = document.getElementById("accountSubmitBtn");
+
+    submitBtn.disabled = true;
+
+    try {
+
+        // Controller expects a BusAccount object containing a Bus object.
+
+        const account = {
+
+            bus: {
+                id: Number(busId)
+            },
+
+            username: username,
+
+            password: password,
+
+            active: true
+
+        };
+
+        const result = await apiRequest("/api/bus-accounts", {
+
+            method: "POST",
+
+            body: JSON.stringify(account)
+
+        });
+
+        showMessage(
+            "accountMessage",
+            result || "Bus account created successfully!",
+            "success"
+        );
+
+        document.getElementById("accountForm").reset();
+
+        await loadAccounts();
+
+    } catch (error) {
+
+        console.error("Create account error:", error);
+
+        showMessage(
+            "accountMessage",
+            error.message || "Unable to create account.",
+            "error"
+        );
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
+
+// ACTIVATE / DEACTIVATE ACCOUNT
+
+async function toggleAccountStatus(id, activate) {
+
+    const action = activate ? "activate" : "deactivate";
+
+    const message = activate
+        ? "Activate this bus account?"
+        : "Deactivate this bus account?";
+
+    if (!confirm(message)) {
+        return;
+    }
+
+    try {
+
+        const result = await apiRequest(
+            "/api/bus-accounts/" + action + "/" + id,
+            {
+                method: "PUT"
+            }
+        );
+
+        alert(result || "Account status updated successfully!");
+
+        await loadAccounts();
+
+    } catch (error) {
+
+        console.error("Account status error:", error);
+
+        alert("Unable to update account: " + error.message);
+
+    }
+
+}
+
+
+// RESET ACCOUNT PASSWORD
+
+async function changeAccountPassword(id) {
+
+    const newPassword = prompt(
+        "Enter the new password (minimum 8 characters):"
+    );
+
+    if (newPassword === null) {
+        return;
+    }
+
+    if (newPassword.length < 8) {
+
+        alert("Password must contain at least 8 characters.");
+
+        return;
+    }
+
+    if (!confirm("Are you sure you want to reset this account password?")) {
+        return;
+    }
+
+    try {
+
+        const url =
+            "/api/bus-accounts/change-password/" +
+            id +
+            "?newPassword=" +
+            encodeURIComponent(newPassword);
+
+        const result = await apiRequest(url, {
+            method: "PUT"
+        });
+
+        alert(result || "Password changed successfully!");
+
+    } catch (error) {
+
+        console.error("Password change error:", error);
+
+        alert("Unable to change password: " + error.message);
+
+    }
+
+}
+
+// ==============================
+// ROUTE MANAGEMENT
+// ==============================
+
+let editingRouteId = null;
+
+
+// LOAD ALL ROUTES
+
+async function loadRoutes() {
+
+    const tbody = document.getElementById("routeTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty-message">
+                Loading routes...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const routes = await apiRequest("/api/routes");
+
+        tbody.innerHTML = "";
+
+        if (!routes || routes.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No routes found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        routes.forEach(route => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>${escapeHTML(route.id)}</td>
+
+                <td>${escapeHTML(route.routeName)}</td>
+
+                <td>${escapeHTML(route.startingPoint)}</td>
+
+                <td>${escapeHTML(route.destination)}</td>
+
+                <td>
+                    <span class="${route.active ? "status-active" : "status-inactive"}">
+                        ${route.active ? "Active" : "Inactive"}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <button class="btn btn-edit"
+                            onclick="editRoute(${Number(route.id)})">
+                            Edit
+                        </button>
+
+                        <button class="btn btn-delete"
+                            onclick="deleteRoute(${Number(route.id)})">
+                            Delete
+                        </button>
+
+                    </div>
+                </td>
+
+            `;
+
+            tbody.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error("Load routes error:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Failed to load routes.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+// ADD / UPDATE ROUTE
+
+document.getElementById("routeForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const route = {
+
+            routeName:
+                document.getElementById("routeName").value.trim(),
+
+            startingPoint:
+                document.getElementById("startingPoint").value.trim(),
+
+            destination:
+                document.getElementById("destination").value.trim(),
+
+            active: editingRouteId !== null
+                ? document.getElementById("routeActive").value === "true"
+                : true
+
+        };
+
+        const submitBtn =
+            document.getElementById("routeSubmitBtn");
+
+        submitBtn.disabled = true;
+
+        try {
+
+            if (editingRouteId === null) {
+
+                await apiRequest("/api/routes", {
+
+                    method: "POST",
+
+                    body: JSON.stringify(route)
+
+                });
+
+                showMessage(
+                    "routeMessage",
+                    "Route added successfully!",
+                    "success"
+                );
+
+            } else {
+
+                await apiRequest("/api/routes/" + editingRouteId, {
+
+                    method: "PUT",
+
+                    body: JSON.stringify(route)
+
+                });
+
+                showMessage(
+                    "routeMessage",
+                    "Route updated successfully!",
+                    "success"
+                );
+
+            }
+
+            resetRouteForm();
+
+            await loadRoutes();
+
+            loadRouteCount();
+
+        } catch (error) {
+
+            console.error("Save route error:", error);
+
+            showMessage(
+                "routeMessage",
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+        }
+
+    }
+);
+
+
+// EDIT ROUTE
+
+async function editRoute(id) {
+
+    try {
+
+        const route = await apiRequest("/api/routes/" + id);
+
+        editingRouteId = id;
+
+        document.getElementById("routeName").value =
+            route.routeName || "";
+
+        document.getElementById("startingPoint").value =
+            route.startingPoint || "";
+
+        document.getElementById("destination").value =
+            route.destination || "";
+
+        document.getElementById("routeActive").value =
+            String(route.active);
+
+        document.getElementById("routeActiveGroup").style.display =
+            "flex";
+
+        document.getElementById("routeFormTitle").textContent =
+            "Edit Route";
+
+        document.getElementById("routeSubmitBtn").textContent =
+            "Update Route";
+
+        document.getElementById("routeCancelBtn").style.display =
+            "inline-block";
+
+        document.getElementById("routeForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert("Unable to load route: " + error.message);
+
+    }
+
+}
+
+
+// RESET ROUTE FORM
+
+function resetRouteForm() {
+
+    editingRouteId = null;
+
+    document.getElementById("routeForm").reset();
+
+    document.getElementById("routeActiveGroup").style.display =
+        "none";
+
+    document.getElementById("routeFormTitle").textContent =
+        "Add New Route";
+
+    document.getElementById("routeSubmitBtn").textContent =
+        "Add Route";
+
+    document.getElementById("routeCancelBtn").style.display =
+        "none";
+
+    document.getElementById("routeMessage").className =
+        "message";
+
+}
+
+
+// DELETE ROUTE
+
+async function deleteRoute(id) {
+
+    if (!confirm(
+        "Are you sure you want to delete this route?\n" +
+        "Deletion may fail if this route has assigned stops or schedules."
+    )) {
+        return;
+    }
+
+    try {
+
+        await apiRequest("/api/routes/" + id, {
+
+            method: "DELETE"
+
+        });
+
+        alert("Route deleted successfully!");
+
+        await loadRoutes();
+
+        loadRouteCount();
+
+    } catch (error) {
+
+        console.error("Delete route error:", error);
+
+        alert("Unable to delete route: " + error.message);
+
+    }
+
+}
+
+// ==============================
+// SCHEDULE MANAGEMENT
+// ==============================
+
+let editingScheduleId = null;
+
+let allSchedules = [];
+let allBusesForSchedules = [];
+let allRoutesForSchedules = [];
+
+
+// LOAD SCHEDULE PAGE
+
+async function loadSchedulesPage() {
+
+    try {
+
+        const results = await Promise.all([
+            apiRequest("/api/buses"),
+            apiRequest("/api/routes")
+        ]);
+
+        allBusesForSchedules = results[0] || [];
+        allRoutesForSchedules = results[1] || [];
+
+        populateScheduleDropdowns();
+
+        await loadSchedules();
+
+    } catch (error) {
+
+        console.error("Schedule page loading error:", error);
+
+        showMessage(
+            "scheduleMessage",
+            "Unable to load buses or routes: " + error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+// POPULATE BUS AND ROUTE DROPDOWNS
+
+function populateScheduleDropdowns() {
+
+    const busSelect = document.getElementById("scheduleBus");
+    const routeSelect = document.getElementById("scheduleRoute");
+
+    busSelect.innerHTML = `<option value="">Select a bus</option>`;
+
+    routeSelect.innerHTML = `<option value="">Select a route</option>`;
+
+    allBusesForSchedules.forEach(bus => {
+
+        const option = document.createElement("option");
+
+        option.value = bus.id;
+
+        option.textContent =
+            bus.busName + " (" + bus.registrationNumber + ")" +
+            (bus.active ? "" : " - Inactive");
+
+        busSelect.appendChild(option);
+
+    });
+
+    allRoutesForSchedules.forEach(route => {
+
+        const option = document.createElement("option");
+
+        option.value = route.id;
+
+        option.textContent =
+            route.routeName +
+            (route.active ? "" : " - Inactive");
+
+        routeSelect.appendChild(option);
+
+    });
+
+}
+
+
+// LOAD ALL SCHEDULES
+
+async function loadSchedules() {
+
+    const tbody = document.getElementById("scheduleTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty-message">
+                Loading schedules...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const schedules = await apiRequest("/api/schedules");
+
+        allSchedules = schedules || [];
+
+        renderSchedules();
+
+        document.getElementById("scheduleCount").textContent =
+            allSchedules.length;
+
+    } catch (error) {
+
+        console.error("Load schedules error:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Failed to load schedules.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+// DISPLAY SCHEDULE TABLE
+
+function renderSchedules() {
+
+    const tbody = document.getElementById("scheduleTableBody");
+
+    tbody.innerHTML = "";
+
+    if (allSchedules.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    No schedules found. Add a schedule above.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    allSchedules.forEach(schedule => {
+
+        const bus = schedule.bus || {};
+
+        const route = schedule.route || {};
+
+        const departureTime = schedule.departureTime || "-";
+
+        const formattedTime = departureTime.substring(0, 5);
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>${escapeHTML(schedule.id)}</td>
+
+            <td>${escapeHTML(bus.busName || "Unknown bus")}</td>
+
+            <td>${escapeHTML(route.routeName || "Unknown route")}</td>
+
+            <td>${escapeHTML(formattedTime)}</td>
+
+            <td>
+                <span class="${schedule.active ? "status-active" : "status-inactive"}">
+                    ${schedule.active ? "Active" : "Inactive"}
+                </span>
+            </td>
+
+            <td>
+                <div class="actions">
+
+                    <button class="btn btn-edit"
+                        onclick="editSchedule(${Number(schedule.id)})">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-delete"
+                        onclick="deleteSchedule(${Number(schedule.id)})">
+                        Delete
+                    </button>
+
+                </div>
+            </td>
+
+        `;
+
+        tbody.appendChild(row);
+
+    });
+
+}
+
+
+// ADD / UPDATE SCHEDULE
+
+document.getElementById("scheduleForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const busId =
+            document.getElementById("scheduleBus").value;
+
+        const routeId =
+            document.getElementById("scheduleRoute").value;
+
+        let departureTime =
+            document.getElementById("scheduleDepartureTime").value;
+
+        if (!busId || !routeId || !departureTime) {
+
+            showMessage(
+                "scheduleMessage",
+                "Please select a bus, route and departure time.",
+                "error"
+            );
+
+            return;
+        }
+
+        // Java LocalTime expects HH:mm:ss in the usual JSON format.
+
+        if (departureTime.length === 5) {
+            departureTime += ":00";
+        }
+
+        const schedule = {
+
+            bus: {
+                id: Number(busId)
+            },
+
+            route: {
+                id: Number(routeId)
+            },
+
+            departureTime: departureTime,
+
+            active: editingScheduleId !== null
+                ? document.getElementById("scheduleActive").value === "true"
+                : true
+
+        };
+
+        const submitBtn =
+            document.getElementById("scheduleSubmitBtn");
+
+        submitBtn.disabled = true;
+
+        try {
+
+            if (editingScheduleId === null) {
+
+                await apiRequest("/api/schedules", {
+
+                    method: "POST",
+
+                    body: JSON.stringify(schedule)
+
+                });
+
+                showMessage(
+                    "scheduleMessage",
+                    "Schedule added successfully!",
+                    "success"
+                );
+
+            } else {
+
+                await apiRequest(
+                    "/api/schedules/" + editingScheduleId,
+                    {
+
+                        method: "PUT",
+
+                        body: JSON.stringify(schedule)
+
+                    }
+                );
+
+                showMessage(
+                    "scheduleMessage",
+                    "Schedule updated successfully!",
+                    "success"
+                );
+
+            }
+
+            resetScheduleForm();
+
+            await loadSchedules();
+
+        } catch (error) {
+
+            console.error("Save schedule error:", error);
+
+            showMessage(
+                "scheduleMessage",
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+        }
+
+    }
+);
+
+
+// EDIT SCHEDULE
+
+async function editSchedule(id) {
+
+    try {
+
+        const schedule = await apiRequest("/api/schedules/" + id);
+
+        // Ensure dropdowns are populated.
+
+        if (
+            allBusesForSchedules.length === 0 ||
+            allRoutesForSchedules.length === 0
+        ) {
+
+            await loadSchedulesPage();
+
+        }
+
+        editingScheduleId = id;
+
+        document.getElementById("scheduleBus").value =
+            schedule.bus?.id || "";
+
+        document.getElementById("scheduleRoute").value =
+            schedule.route?.id || "";
+
+        document.getElementById("scheduleDepartureTime").value =
+            (schedule.departureTime || "").substring(0, 5);
+
+        document.getElementById("scheduleActive").value =
+            String(schedule.active);
+
+        document.getElementById("scheduleActiveGroup").style.display =
+            "flex";
+
+        document.getElementById("scheduleFormTitle").textContent =
+            "Edit Schedule";
+
+        document.getElementById("scheduleSubmitBtn").textContent =
+            "Update Schedule";
+
+        document.getElementById("scheduleCancelBtn").style.display =
+            "inline-block";
+
+        document.getElementById("scheduleForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert("Unable to load schedule: " + error.message);
+
+    }
+
+}
+
+
+// RESET SCHEDULE FORM
+
+function resetScheduleForm() {
+
+    editingScheduleId = null;
+
+    document.getElementById("scheduleForm").reset();
+
+    document.getElementById("scheduleActiveGroup").style.display =
+        "none";
+
+    document.getElementById("scheduleFormTitle").textContent =
+        "Add New Schedule";
+
+    document.getElementById("scheduleSubmitBtn").textContent =
+        "Add Schedule";
+
+    document.getElementById("scheduleCancelBtn").style.display =
+        "none";
+
+    document.getElementById("scheduleMessage").className =
+        "message";
+
+}
+
+
+// DELETE SCHEDULE
+
+async function deleteSchedule(id) {
+
+    if (!confirm(
+        "Are you sure you want to delete this schedule?\n" +
+        "Deletion may fail if daily availability records are linked to it."
+    )) {
+
+        return;
+
+    }
+
+    try {
+
+        await apiRequest("/api/schedules/" + id, {
+
+            method: "DELETE"
+
+        });
+
+        alert("Schedule deleted successfully!");
+
+        await loadSchedules();
+
+    } catch (error) {
+
+        console.error("Delete schedule error:", error);
+
+        alert("Unable to delete schedule: " + error.message);
+
+    }
+
+} 
+
+// ==============================
+// STOP MANAGEMENT
+// ==============================
+
+let editingStopId = null;
+
+
+// LOAD ALL STOPS
+
+async function loadStops() {
+
+    const tbody = document.getElementById("stopTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="4" class="empty-message">
+                Loading stops...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const stops = await apiRequest("/api/stops");
+
+        tbody.innerHTML = "";
+
+        if (!stops || stops.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-message">
+                        No stops found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        stops.forEach(stop => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>${escapeHTML(stop.id)}</td>
+
+                <td>${escapeHTML(stop.stopName)}</td>
+
+                <td>${escapeHTML(stop.district)}</td>
+
+                <td>
+                    <div class="actions">
+
+                        <button class="btn btn-edit"
+                            onclick="editStop(${Number(stop.id)})">
+                            Edit
+                        </button>
+
+                        <button class="btn btn-delete"
+                            onclick="deleteStop(${Number(stop.id)})">
+                            Delete
+                        </button>
+
+                    </div>
+                </td>
+
+            `;
+
+            tbody.appendChild(row);
+
+        });
+
+        document.getElementById("stopCount").textContent = stops.length;
+
+    } catch (error) {
+
+        console.error("Load stops error:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty-message">
+                    Failed to load stops.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+// ADD / UPDATE STOP
+
+document.getElementById("stopForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const stop = {
+
+            stopName:
+                document.getElementById("stopName").value.trim(),
+
+            district:
+                document.getElementById("stopDistrict").value.trim()
+
+        };
+
+        const submitBtn =
+            document.getElementById("stopSubmitBtn");
+
+        submitBtn.disabled = true;
+
+        try {
+
+            if (editingStopId === null) {
+
+                await apiRequest("/api/stops", {
+
+                    method: "POST",
+
+                    body: JSON.stringify(stop)
+
+                });
+
+                showMessage(
+                    "stopMessage",
+                    "Stop added successfully!",
+                    "success"
+                );
+
+            } else {
+
+                await apiRequest("/api/stops/" + editingStopId, {
+
+                    method: "PUT",
+
+                    body: JSON.stringify(stop)
+
+                });
+
+                showMessage(
+                    "stopMessage",
+                    "Stop updated successfully!",
+                    "success"
+                );
+
+            }
+
+            resetStopForm();
+
+            await loadStops();
+
+        } catch (error) {
+
+            console.error("Save stop error:", error);
+
+            showMessage(
+                "stopMessage",
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+        }
+
+    }
+);
+
+
+// EDIT STOP
+
+async function editStop(id) {
+
+    try {
+
+        const stop = await apiRequest("/api/stops/" + id);
+
+        editingStopId = id;
+
+        document.getElementById("stopName").value =
+            stop.stopName || "";
+
+        document.getElementById("stopDistrict").value =
+            stop.district || "";
+
+        document.getElementById("stopFormTitle").textContent =
+            "Edit Stop";
+
+        document.getElementById("stopSubmitBtn").textContent =
+            "Update Stop";
+
+        document.getElementById("stopCancelBtn").style.display =
+            "inline-block";
+
+        document.getElementById("stopForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert("Unable to load stop: " + error.message);
+
+    }
+
+}
+
+
+// RESET STOP FORM
+
+function resetStopForm() {
+
+    editingStopId = null;
+
+    document.getElementById("stopForm").reset();
+
+    document.getElementById("stopFormTitle").textContent =
+        "Add New Stop";
+
+    document.getElementById("stopSubmitBtn").textContent =
+        "Add Stop";
+
+    document.getElementById("stopCancelBtn").style.display =
+        "none";
+
+    document.getElementById("stopMessage").className =
+        "message";
+
+}
+
+
+// DELETE STOP
+
+async function deleteStop(id) {
+
+    if (!confirm(
+        "Are you sure you want to delete this stop?\n" +
+        "Deletion may fail if the stop is assigned to a route."
+    )) {
+
+        return;
+
+    }
+
+    try {
+
+        await apiRequest("/api/stops/" + id, {
+
+            method: "DELETE"
+
+        });
+
+        alert("Stop deleted successfully!");
+
+        await loadStops();
+
+    } catch (error) {
+
+        console.error("Delete stop error:", error);
+
+        alert("Unable to delete stop: " + error.message);
+
+    }
+
+}
+
+// ==============================
+// ROUTE STOP MANAGEMENT
+// ==============================
+
+let allRoutesForRouteStops = [];
+let allStopsForRouteStops = [];
+
+
+// LOAD PAGE
+
+async function loadRouteStopsPage() {
+
+    try {
+
+        const results = await Promise.all([
+            apiRequest("/api/routes"),
+            apiRequest("/api/stops")
+        ]);
+
+        allRoutesForRouteStops = results[0] || [];
+        allStopsForRouteStops = results[1] || [];
+
+        populateRouteStopDropdowns();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "routeStopMessage",
+            "Unable to load routes or stops: " + error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+// POPULATE DROPDOWNS
+
+function populateRouteStopDropdowns() {
+
+    const routeSelect = document.getElementById("rsRoute");
+    const viewSelect = document.getElementById("viewRouteStops");
+    const stopSelect = document.getElementById("rsStop");
+
+    routeSelect.innerHTML = '<option value="">Select route</option>';
+    viewSelect.innerHTML = '<option value="">Select route</option>';
+    stopSelect.innerHTML = '<option value="">Select stop</option>';
+
+    allRoutesForRouteStops.forEach(route => {
+
+        const option1 = new Option(route.routeName, route.id);
+        const option2 = new Option(route.routeName, route.id);
+
+        routeSelect.add(option1);
+        viewSelect.add(option2);
+
+    });
+
+    allStopsForRouteStops.forEach(stop => {
+
+        const option = new Option(
+            stop.stopName + " (" + stop.district + ")",
+            stop.id
+        );
+
+        stopSelect.add(option);
+
+    });
+
+}
+
+
+// VIEW STOPS WHEN ROUTE IS SELECTED
+
+document.getElementById("viewRouteStops").addEventListener(
+    "change",
+    function() {
+
+        const routeId = this.value;
+
+        if (!routeId) {
+
+            document.getElementById("routeStopTableBody").innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        Select a route to view its stops.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        loadStopsForSelectedRoute(routeId);
+
+    }
+);
+
+
+// LOAD STOPS FOR SELECTED ROUTE
+
+async function loadStopsForSelectedRoute(routeId) {
+
+    const tbody = document.getElementById("routeStopTableBody");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="5" class="empty-message">
+                Loading route stops...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const routeStops = await apiRequest(
+            "/api/route-stops/route/" + routeId
+        );
+
+        tbody.innerHTML = "";
+
+        if (!routeStops || routeStops.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No stops assigned to this route yet.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        routeStops.sort(
+            (a, b) => a.stopOrder - b.stopOrder
+        );
+
+        routeStops.forEach(item => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>${escapeHTML(item.stopOrder)}</td>
+
+                <td>${escapeHTML(item.stop?.stopName || "-")}</td>
+
+                <td>${escapeHTML(item.stop?.district || "-")}</td>
+
+                <td>${escapeHTML(
+                    (item.arrivalTime || "-").substring(0, 5)
+                )}</td>
+
+                <td>
+
+                    <button class="btn btn-delete"
+                        onclick="deleteRouteStop(${Number(item.id)})">
+                        Remove
+                    </button>
+
+                </td>
+
+            `;
+
+            tbody.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty-message">
+                    Failed to load route stops.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+// ADD ROUTE STOP
+
+document.getElementById("routeStopForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const routeId = document.getElementById("rsRoute").value;
+        const stopId = document.getElementById("rsStop").value;
+        const stopOrder = document.getElementById("rsOrder").value;
+
+        let arrivalTime =
+            document.getElementById("rsArrivalTime").value;
+
+        if (!routeId || !stopId || !stopOrder || !arrivalTime) {
+
+            showMessage(
+                "routeStopMessage",
+                "Please fill in all fields.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (arrivalTime.length === 5) {
+            arrivalTime += ":00";
+        }
+
+        const routeStop = {
+
+            route: {
+                id: Number(routeId)
+            },
+
+            stop: {
+                id: Number(stopId)
+            },
+
+            stopOrder: Number(stopOrder),
+
+            arrivalTime: arrivalTime
+
+        };
+
+        const submitBtn = document.getElementById("rsSubmitBtn");
+
+        submitBtn.disabled = true;
+
+        try {
+
+            await apiRequest("/api/route-stops", {
+
+                method: "POST",
+
+                body: JSON.stringify(routeStop)
+
+            });
+
+            showMessage(
+                "routeStopMessage",
+                "Stop successfully added to route!",
+                "success"
+            );
+
+            document.getElementById("viewRouteStops").value = routeId;
+
+            resetRouteStopForm();
+
+            document.getElementById("viewRouteStops").value = routeId;
+
+            await loadStopsForSelectedRoute(routeId);
+
+        } catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "routeStopMessage",
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+        }
+
+    }
+
+);
+
+
+// RESET FORM
+
+function resetRouteStopForm() {
+
+    document.getElementById("routeStopForm").reset();
+
+    document.getElementById("routeStopMessage").className = "message";
+
+}
+
+
+// DELETE ROUTE STOP
+
+async function deleteRouteStop(id) {
+
+    if (!confirm("Remove this stop from the selected route?")) {
+        return;
+    }
+
+    const routeId = document.getElementById("viewRouteStops").value;
+
+    try {
+
+        await apiRequest("/api/route-stops/" + id, {
+
+            method: "DELETE"
+
+        });
+
+        alert("Stop removed from route successfully!");
+
+        await loadStopsForSelectedRoute(routeId);
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to remove stop: " + error.message);
+
+    }
+
+}
+
+// ===============================
+// DAILY AVAILABILITY MANAGEMENT
+// ===============================
+
+async function loadDailyAvailability() {
+
+    const tbody = document.getElementById(
+        "dailyAvailabilityTableBody"
+    );
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6">Loading availability...</td>
+        </tr>
+    `;
+
+    try {
+
+        // Load all schedules
+        const schedules = await apiRequest("/api/schedules");
+
+        // Load today's availability records
+        const availabilityList = await apiRequest(
+            "/api/availability/today"
+        );
+
+        // Show only active schedules
+        const activeSchedules = schedules.filter(
+            schedule => schedule.active === true
+        );
+
+        if (activeSchedules.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6">No active schedules found.</td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tbody.innerHTML = activeSchedules.map(schedule => {
+
+            const availability = availabilityList.find(item =>
+                String(item.busSchedule?.id) === String(schedule.id)
+            );
+
+            const status = availability
+                ? availability.status
+                : "NOT UPDATED";
+
+            const reason = availability?.cancellationReason || "-";
+
+            let statusClass = "status-pending";
+
+            if (status === "RUNNING") {
+                statusClass = "status-active";
+            } 
+            else if (status === "NOT_RUNNING") {
+                statusClass = "status-inactive";
+            }
+
+            return `
+                <tr>
+                    <td>
+                        ${escapeHTML(schedule.bus?.busName || "-")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(schedule.bus?.registrationNumber || "-")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(schedule.route?.routeName || "-")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(schedule.departureTime || "-")}
+                    </td>
+
+                    <td>
+                        <span class="status-badge ${statusClass}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${escapeHTML(reason)}
+                    </td>
+                </tr>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Daily availability error:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    Failed to load daily availability.
+                </td>
+            </tr>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>

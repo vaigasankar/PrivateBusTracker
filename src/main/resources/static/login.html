@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | KOODE Bus Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #1c1c1c;
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-pale: #fff1e6;
+            --white: #ffffff;
+            --text: #2b2b2b;
+            --muted: #777777;
+            --border: #e8e8e8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        body.splash-active { overflow: hidden; }
+
+        /* ============ SPLASH SCREEN ============ */
+        .splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+        }
+
+        .splash.hide {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+
+        .splash-word {
+            display: flex;
+            align-items: flex-end;
+            gap: 9px;
+        }
+
+        .pin-wrap { position: relative; }
+
+        .pin {
+            position: absolute;
+            top: -48px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: var(--orange);
+            border: 4px solid var(--black);
+            border-radius: 50% 50% 50% 0;
+            rotate: -45deg;
+            box-shadow: 0 6px 14px rgba(255, 107, 0, 0.35);
+            animation: bob 2.2s ease-in-out infinite;
+        }
+
+        .pin::after {
+            content: "";
+            position: absolute;
+            inset: 30%;
+            background: var(--white);
+            border-radius: 50%;
+            rotate: 45deg;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%      { transform: translateX(-50%) translateY(-6px); }
+        }
+
+        .splash-route {
+            width: 72%;
+            max-width: 360px;
+            height: 2px;
+            background-image: radial-gradient(circle, #bbbbbb 1.6px, transparent 2px);
+            background-size: 14px 2px;
+            background-repeat: repeat-x;
+        }
+
+        .splash-tagline {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ============ TOP BAR ============ */
+        .topbar {
+            height: 78px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 8px;
+            border: 2.5px solid var(--black);
+            border-radius: 10px 10px 7px 7px;
+            background: var(--white);
+            position: relative;
+        }
+
+        .brand-badge::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 4px;
+            background: var(--orange);
+            border: 2px solid var(--black);
+            border-radius: 3px 3px 1px 1px;
+        }
+
+        .brand-badge b {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--black);
+            line-height: 1;
+        }
+
+        .brand-badge i {
+            width: 11px;
+            height: 11px;
+            border: 2.5px solid var(--black);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .brand-copy {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-copy strong {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--black);
+        }
+
+        .brand-copy em {
+            font-style: normal;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 14px;
+            font-weight: 700;
+            border: 1.5px solid var(--black);
+            padding: 9px 18px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* ============ LOGIN LAYOUT ============ */
+        .login-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 6%;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 107, 0, 0.08), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(255, 107, 0, 0.06), transparent 45%),
+                linear-gradient(135deg, #ffffff 0%, #fff7f0 100%);
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 920px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Left illustration panel */
+        .login-side {
+            background: var(--black);
+            color: var(--white);
+            padding: 48px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-side::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.35), transparent 70%);
+            top: -90px;
+            right: -90px;
+        }
+
+        .login-side::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            bottom: -70px;
+            left: -70px;
+        }
+
+        .side-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 18px;
+        }
+
+        .side-kicker::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            background: var(--orange);
+        }
+
+        .login-side h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(28px, 3.4vw, 40px);
+            line-height: 1.12;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-side h1 span { color: var(--orange); }
+
+        .login-side p {
+            color: #bbbbbb;
+            font-size: 14.5px;
+            line-height: 1.7;
+            max-width: 320px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .side-bus {
+            font-size: 96px;
+            margin-top: 28px;
+            animation: floatBus 3.5s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes floatBus {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Right form panel */
+        .login-form-panel {
+            padding: 48px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            color: var(--black);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .form-sub {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 26px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #666666;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14.5px;
+            color: var(--black);
+            outline: none;
+            background: var(--white);
+            transition: 0.2s;
+        }
+
+        .form-group input::placeholder { color: #aaaaaa; }
+
+        .form-group input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
+        }
+
+        .login-submit {
+            width: 100%;
+            border: none;
+            background: var(--orange);
+            color: var(--white);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: 0.25s;
+            box-shadow: 0 10px 24px -6px rgba(255, 107, 0, 0.5);
+        }
+
+        .login-submit:hover:not(:disabled) {
+            background: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .login-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+
+        #message.error { color: #d93025; }
+        #message.success { color: #188038; }
+
+        .form-footer {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .form-footer a {
+            color: var(--orange);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover { text-decoration: underline; }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--black);
+            color: #bbbbbb;
+            text-align: center;
+            padding: 24px 15px;
+            font-size: 12.5px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 850px) {
+            .login-shell { grid-template-columns: 1fr; }
+            .login-side { padding: 36px 30px; }
+            .side-bus { font-size: 72px; margin-top: 14px; }
+            .login-form-panel { padding: 34px 30px; }
+        }
+
+        @media (max-width: 600px) {
+            .topbar { padding: 0 5%; height: 68px; }
+            .back-link { padding: 7px 12px; font-size: 12.5px; }
+            .login-main { padding: 40px 6%; }
+            .login-form-panel { padding: 28px 22px; }
+            .login-side { padding: 30px 22px; }
+            .splash-word { gap: 5px; }
+            .bus-letter { border-width: 4px; }
+        }
+    </style>
+</head>
+
+<body class="splash-active">
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-badge" aria-hidden="true">
+                <b>K</b>
+                <i></i>
+                <i></i>
+                <b>D</b>
+                <b>E</b>
+            </span>
+            <span class="brand-copy">
+                <strong>KOODE</strong>
+                <em>Bus Tracker</em>
+            </span>
+        </a>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </header>
+
+    <!-- ===== LOGIN ===== -->
+    <main class="login-main">
+        <div class="login-shell">
+
+            <!-- Left side -->
+            <div class="login-side">
+                <div>
+                    <span class="side-kicker">Welcome Back</span>
+                    <h1>Sign in to<br><span>KOODE.</span></h1>
+                    <p>
+                        Login to manage your bus schedule, routes and
+                        daily availability.
+                    </p>
+                </div>
+                <div class="side-bus" aria-hidden="true">🚌</div>
+            </div>
+
+            <!-- Right side form — SAME IDs and backend flow -->
+            <div class="login-form-panel">
+                <h2 class="form-title">Login</h2>
+                <p class="form-sub">Enter your account details to continue.</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" id="loginButton" class="login-submit">
+                        Login
+                    </button>
+                </form>
+
+                <p id="message"></p>
+
+                <div class="form-footer">
+                    New to KOODE? <a href="index.html#search">Explore buses</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        KOODE · Private Bus Tracker © 2026
+    </footer>
+
+    <!-- ===== SPLASH SCRIPT (UI only) ===== -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('koodeSplash');
+            setTimeout(() => {
+                splash.classList.add('hide');
+                document.body.classList.remove('splash-active');
+                setTimeout(() => splash.remove(), 700);
+            }, 2400);
+        });
+    </script>
+
+    <!-- ===== YOUR EXACT BACKEND LOGIN SCRIPT (UNCHANGED) ===== -->
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            message.textContent = "";
+            message.className = "";
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            try {
+
+                const response = await fetch("/api/auth/login", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Invalid username or password");
+                }
+
+                const data = await response.json();
+
+                if (!data.token || !data.role) {
+                    throw new Error("Invalid login response");
+                }
+
+                // Store login information
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("username", data.username);
+                localStorage.setItem("busId", data.busId);
+                localStorage.setItem("role", data.role);
+
+                message.textContent = "Login successful!";
+                message.className = "success";
+
+                if (data.role === "BUS") {
+                    window.location.href = "/bus-dashboard.html";
+                } else if (data.role === "ADMIN") {
+                    window.location.href = "/admin-dashboard.html";
+                } else {
+                    throw new Error("Unknown account role");
+                }
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.className = "error";
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

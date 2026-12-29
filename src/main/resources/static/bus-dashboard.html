@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Dashboard | KOODE Bus Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #1c1c1c;
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-pale: #fff1e6;
+            --white: #ffffff;
+            --text: #2b2b2b;
+            --muted: #777777;
+            --border: #e8e8e8;
+            --bg-soft: #fafafa;
+            --green: #16a34a;
+            --green-pale: #dcfce7;
+            --red: #dc2626;
+            --red-pale: #fee2e2;
+            --amber: #d97706;
+            --amber-pale: #fef3c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-soft);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            background: var(--black);
+            color: var(--white);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 3px solid var(--orange);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 8px;
+            border: 2px solid var(--white);
+            border-radius: 10px 10px 7px 7px;
+            position: relative;
+            background: transparent;
+        }
+
+        .brand-badge::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 4px;
+            background: var(--orange);
+            border: 2px solid var(--white);
+            border-radius: 3px 3px 1px 1px;
+        }
+
+        .brand-badge b {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .brand-badge i {
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .brand-copy {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-copy strong {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .brand-copy em {
+            font-style: normal;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #bbbbbb;
+        }
+
+        .logout {
+            background: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 9px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-1px);
+        }
+
+        /* ============ CONTAINER ============ */
+        .container {
+            max-width: 1040px;
+            margin: 35px auto;
+            padding: 0 20px 60px;
+        }
+
+        /* ============ WELCOME ============ */
+        .welcome {
+            margin-bottom: 26px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .welcome::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, var(--orange), var(--orange-dark));
+        }
+
+        .welcome h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            color: var(--black);
+            letter-spacing: -0.6px;
+            margin-bottom: 6px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        #today {
+            margin-top: 12px !important;
+            display: inline-block;
+            background: var(--orange-pale);
+            color: var(--orange-dark);
+            font-weight: 700;
+            font-size: 12.5px !important;
+            padding: 6px 14px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        /* ============ BUS CARD ============ */
+        .bus-card {
+            background: var(--black);
+            color: var(--white);
+            padding: 28px 30px;
+            border-radius: 18px;
+            margin-bottom: 26px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .bus-card::before {
+            content: "🚌";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 88px;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .bus-card::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.35), transparent 70%);
+            top: -100px;
+            right: -60px;
+        }
+
+        .bus-card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--white);
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        #busNumber {
+            color: #bbbbbb;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ============ SECTION TITLE ============ */
+        .container > h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            color: var(--black);
+            letter-spacing: -0.4px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .container > h2::before {
+            content: "";
+            width: 8px;
+            height: 22px;
+            background: var(--orange);
+            border-radius: 4px;
+        }
+
+        /* ============ TRIP CARDS ============ */
+        .trip-card {
+            background: var(--white);
+            padding: 26px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .trip-card:hover {
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .trip-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .time {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--black);
+            letter-spacing: -0.6px;
+        }
+
+        .trip-top p {
+            font-size: 13.5px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .status {
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .running {
+            background: var(--green-pale);
+            color: #15803d;
+        }
+
+        .not-running {
+            background: var(--red-pale);
+            color: #b91c1c;
+        }
+
+        .not-updated {
+            background: var(--amber-pale);
+            color: #92400e;
+        }
+
+        .trip-card > p {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Reason input */
+        .reason {
+            width: 100%;
+            padding: 13px 15px;
+            margin-top: 4px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--black);
+            background: var(--bg-soft);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .reason:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
+            background: var(--white);
+        }
+
+        .reason::placeholder { color: #aaaaaa; }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .buttons button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13.5px;
+            transition: 0.2s;
+        }
+
+        .run-btn {
+            background: var(--green);
+            color: var(--white);
+            box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.5);
+        }
+
+        .run-btn:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+        }
+
+        .stop-btn {
+            background: var(--red);
+            color: var(--white);
+            box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.45);
+        }
+
+        .stop-btn:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .message {
+            margin-top: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        /* ============ STOP TIMING SECTION ============ */
+        .timing-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .timing-section h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--black);
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .timing-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 8px 0 15px;
+        }
+
+        .stop-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            background: var(--bg-soft);
+            transition: 0.2s;
+        }
+
+        .stop-row:hover {
+            background: var(--white);
+            border-color: var(--orange);
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.08);
+        }
+
+        .stop-info {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stop-info strong {
+            display: block;
+            color: var(--black);
+            margin-bottom: 4px;
+            font-size: 14.5px;
+        }
+
+        .stop-info small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .arrival-time {
+            background: var(--black);
+            color: var(--white);
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13.5px;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+
+        .loading-text {
+            color: var(--muted);
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .timing-message {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .timing-success { color: #15803d; }
+        .timing-error { color: var(--red); }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 700px) {
+            header {
+                padding: 14px 5%;
+            }
+
+            .header-title { display: none; }
+
+            .container {
+                margin-top: 22px;
+                padding: 0 5% 50px;
+            }
+
+            .welcome {
+                padding: 20px 22px;
+            }
+
+            .welcome h1 { font-size: 23px; }
+
+            .bus-card {
+                padding: 22px 22px;
+            }
+
+            .bus-card h2 { font-size: 20px; }
+
+            .trip-card {
+                padding: 18px;
+            }
+
+            .trip-top { align-items: flex-start; }
+
+            .stop-row { align-items: flex-start; }
+
+            .arrival-time { width: 100%; text-align: center; }
+
+            .buttons button { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+            <b>K</b>
+            <i></i>
+            <i></i>
+            <b>D</b>
+            <b>E</b>
+        </span>
+        <span class="brand-copy">
+            <strong>KOODE</strong>
+            <em>Bus Tracker</em>
+        </span>
+    </div>
+
+    <div class="header-right">
+        <span class="header-title">Bus Dashboard</span>
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Bus Dashboard</h1>
+        <p>Manage your bus schedules, arrival timings and daily availability.</p>
+        <p id="today"></p>
+    </div>
+
+    <div class="bus-card">
+        <h2 id="busName">Loading bus details...</h2>
+        <p id="busNumber"></p>
+    </div>
+
+    <h2>Today's Schedules</h2>
+
+    <div id="trips">
+        Loading schedules...
+    </div>
+
+</div>
+
+<script>
+
+const API = "/api";
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    localStorage.removeItem("busId");
+    localStorage.removeItem("role");
+
+    window.location.href = "/login.html";
+}
+
+// Get bus ID
+
+function getBusId() {
+
+    const storedBusId = localStorage.getItem("busId");
+
+    if (storedBusId && storedBusId !== "null") {
+        return Number(storedBusId);
+    }
+
+    const token = getToken();
+
+    if (!token) {
+        return null;
+    }
+
+    try {
+
+        const payload = token.split(".")[1];
+
+        const base64 = payload
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const decoded = atob(
+            base64 + "=".repeat((4 - base64.length % 4) % 4)
+        );
+
+        const data = JSON.parse(decoded);
+
+        return data.busId ? Number(data.busId) : null;
+
+    } catch (error) {
+
+        console.error("Could not read bus ID:", error);
+        return null;
+    }
+}
+
+function getToday() {
+
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+document.getElementById("today").textContent =
+    "Date: " + getToday();
+
+
+// Load bus details and schedules
+
+async function loadDashboard() {
+
+    const token = getToken();
+    const busId = getBusId();
+
+    if (!token || !busId) {
+
+        alert("Please login again.");
+        window.location.href = "/login.html";
+        return;
+    }
+
+    try {
+
+        const busResponse = await fetch(
+            API + "/buses/" + busId
+        );
+
+        if (!busResponse.ok) {
+
+            throw new Error(
+                "Could not load bus details. HTTP " +
+                busResponse.status
+            );
+        }
+
+        const bus = await busResponse.json();
+
+        document.getElementById("busName").textContent =
+            bus.busName || "Bus";
+
+        document.getElementById("busNumber").textContent =
+            "Registration Number: " +
+            (bus.registrationNumber || "Not available");
+
+        await loadSchedules(busId);
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        document.getElementById("busName").textContent =
+            "Unable to load bus details.";
+
+        document.getElementById("trips").textContent =
+            error.message;
+    }
+}
+
+
+// Load schedules and today's availability
+
+async function loadSchedules(busId) {
+
+    try {
+
+		const token = localStorage.getItem("token");
+
+		const scheduleResponse = await fetch(
+		    API + "/schedules/my-schedules",
+		    {
+		        method: "GET",
+		        headers: {
+		            "Authorization": "Bearer " + token
+		        }
+		    }
+		);
+
+        if (!scheduleResponse.ok) {
+
+            throw new Error(
+                "Could not load schedules. HTTP " +
+                scheduleResponse.status
+            );
+        }
+
+        const schedules = await scheduleResponse.json();
+
+        const availabilityResponse = await fetch(
+            API + "/availability/today"
+        );
+
+        if (!availabilityResponse.ok) {
+
+            throw new Error(
+                "Could not load availability. HTTP " +
+                availabilityResponse.status
+            );
+        }
+
+        const availability = await availabilityResponse.json();
+
+        const trips = document.getElementById("trips");
+
+        trips.replaceChildren();
+
+        if (!schedules || schedules.length === 0) {
+
+            trips.textContent = "No schedules found for this bus.";
+            return;
+        }
+
+        schedules.forEach(schedule => {
+
+            const record = availability.find(
+                item =>
+                    item.busSchedule &&
+                    Number(item.busSchedule.id) === Number(schedule.id)
+            );
+
+            const status = record
+                ? record.status
+                : "NOT UPDATED";
+
+            const reason = record
+                ? record.cancellationReason || ""
+                : "";
+
+            const statusClass =
+                status === "RUNNING" ? "running" :
+                status === "NOT_RUNNING" ? "not-running" :
+                "not-updated";
+
+            const card = document.createElement("div");
+            card.className = "trip-card";
+
+            const top = document.createElement("div");
+            top.className = "trip-top";
+
+            const details = document.createElement("div");
+
+            const time = document.createElement("div");
+            time.className = "time";
+            time.textContent =
+                schedule.departureTime || "Time unavailable";
+
+            const route = document.createElement("p");
+
+            const routeName = schedule.route
+                ? (schedule.route.startingPoint || "Unknown") +
+                  " - " +
+                  (schedule.route.destination || "Unknown")
+                : "Route unavailable";
+
+            route.textContent = routeName;
+
+            details.appendChild(time);
+            details.appendChild(route);
+
+            const statusElement = document.createElement("span");
+            statusElement.className = "status " + statusClass;
+            statusElement.textContent = status.replace("_", " ");
+
+            top.appendChild(details);
+            top.appendChild(statusElement);
+
+            card.appendChild(top);
+
+            const scheduleIdElement = document.createElement("p");
+            scheduleIdElement.textContent =
+                "Schedule ID: " + schedule.id;
+
+            card.appendChild(scheduleIdElement);
+
+            // Cancellation reason input
+
+            const reasonInput = document.createElement("input");
+            reasonInput.type = "text";
+            reasonInput.className = "reason";
+            reasonInput.placeholder = "Enter cancellation reason";
+            reasonInput.value = reason;
+            reasonInput.id = "reason-" + schedule.id;
+
+            card.appendChild(reasonInput);
+
+            // Availability buttons
+
+            const buttons = document.createElement("div");
+            buttons.className = "buttons";
+
+            const runButton = document.createElement("button");
+            runButton.className = "run-btn";
+            runButton.textContent = "Mark Running";
+
+            runButton.addEventListener("click", function() {
+                updateAvailability(schedule.id, "RUNNING");
+            });
+
+            const stopButton = document.createElement("button");
+            stopButton.className = "stop-btn";
+            stopButton.textContent = "Mark Not Running";
+
+            stopButton.addEventListener("click", function() {
+                updateAvailability(schedule.id, "NOT_RUNNING");
+            });
+
+            buttons.appendChild(runButton);
+            buttons.appendChild(stopButton);
+
+            card.appendChild(buttons);
+
+            const message = document.createElement("p");
+            message.className = "message";
+            message.id = "message-" + schedule.id;
+
+            card.appendChild(message);
+
+            // NEW: Stop timings section
+
+            const timingSection = document.createElement("div");
+            timingSection.className = "timing-section";
+            timingSection.id = "timings-" + schedule.id;
+
+            timingSection.innerHTML = `
+                <h3>Stop-wise Arrival Timings</h3>
+                <p class="timing-description">
+                    Add or update the arrival time for every stop.
+                </p>
+                <p class="loading-text">Loading stops and timings...</p>
+            `;
+
+            card.appendChild(timingSection);
+
+            trips.appendChild(card);
+
+            loadScheduleTimings(schedule);
+        });
+
+    } catch (error) {
+
+        console.error("Schedule error:", error);
+
+        document.getElementById("trips").textContent =
+            error.message;
+    }
+}
+
+
+// Load route stops and schedule-specific timings
+
+
+// Load admin-added route stops and arrival timings
+
+async function loadScheduleTimings(schedule) {
+
+    const scheduleId = schedule.id;
+
+    const section = document.getElementById(
+        "timings-" + scheduleId
+    );
+
+    if (!section) return;
+
+    try {
+
+        if (!schedule.route || !schedule.route.id) {
+            throw new Error("Route information unavailable.");
+        }
+
+        const routeId = schedule.route.id;
+
+        // Fetch stops and timings added by Admin
+        const response = await fetch(
+            API + "/route-stops/route/" + routeId
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Could not load route stops. HTTP " + response.status
+            );
+        }
+
+        const stops = await response.json();
+
+        section.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Route Stops & Arrival Timings";
+
+        const description = document.createElement("p");
+        description.className = "timing-description";
+        description.textContent =
+            "Stop timings are managed by the Admin.";
+
+        section.appendChild(heading);
+        section.appendChild(description);
+
+        if (!stops || stops.length === 0) {
+
+            const empty = document.createElement("p");
+            empty.textContent =
+                "No stops have been added by Admin yet.";
+
+            section.appendChild(empty);
+            return;
+        }
+
+        // Sort according to stop order
+        stops.sort((a, b) =>
+            Number(a.stopOrder || 0) -
+            Number(b.stopOrder || 0)
+        );
+
+        stops.forEach((routeStop, index) => {
+
+            const row = document.createElement("div");
+            row.className = "stop-row";
+
+            const stopInfo = document.createElement("div");
+            stopInfo.className = "stop-info";
+
+            const name = document.createElement("strong");
+            name.textContent =
+                (index + 1) + ". " +
+                (routeStop.stop?.stopName || "Unknown stop");
+
+            const order = document.createElement("small");
+            order.textContent =
+                "Stop order: " +
+                (routeStop.stopOrder || index + 1);
+
+            stopInfo.appendChild(name);
+            stopInfo.appendChild(order);
+
+            const arrival = document.createElement("div");
+            arrival.className = "arrival-time";
+
+            arrival.textContent = routeStop.arrivalTime
+                ? "Arrival: " + formatArrivalTime(routeStop.arrivalTime)
+                : "Arrival time not added";
+
+            row.appendChild(stopInfo);
+            row.appendChild(arrival);
+
+            section.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error("Route timing loading error:", error);
+
+        section.replaceChildren();
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "timing-error";
+        errorMessage.textContent = error.message;
+
+        section.appendChild(errorMessage);
+    }
+}
+
+
+// Format database time into 12-hour display
+
+function formatArrivalTime(time) {
+
+    if (!time) return "Not available";
+
+    const parts = time.split(":");
+
+    let hours = Number(parts[0]);
+    const minutes = parts[1] || "00";
+
+    const period = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12 || 12;
+
+    return String(hours).padStart(2, "0") +
+        ":" + minutes + " " + period;
+}
+
+
+// Update daily availability
+
+async function updateAvailability(scheduleId, status) {
+
+    const token = getToken();
+
+    const reasonInput = document.getElementById(
+        "reason-" + scheduleId
+    );
+
+    const reason = reasonInput.value.trim();
+
+    if (!token) {
+
+        alert("Please login again.");
+        window.location.href = "/login.html";
+        return;
+    }
+
+	const params = new URLSearchParams();
+
+	params.append("status", status);
+
+	if (status === "NOT_RUNNING" && reason) {
+	    params.append("reason", reason);
+	}
+
+    const url = API + "/availability/" +
+        scheduleId + "?" + params.toString();
+
+    try {
+
+        const response = await fetch(url, {
+
+            method: "PUT",
+
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (!response.ok) {
+
+            const errorText = await response.text();
+
+            throw new Error(
+                "Update failed. HTTP " +
+                response.status + ": " + errorText
+            );
+        }
+
+        const message = document.getElementById(
+            "message-" + scheduleId
+        );
+
+        message.textContent =
+            "Availability updated successfully!";
+
+        await loadSchedules(getBusId());
+
+    } catch (error) {
+
+        console.error("Availability update error:", error);
+
+        alert(error.message);
+    }
+}
+
+
+// Start dashboard
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
